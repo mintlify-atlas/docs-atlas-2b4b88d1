@@ -1,0 +1,136 @@
+{
+  "projectType": "framework",
+  "projectName": "Maintenance",
+  "projectDescription": "A highly customizable maintenance mode plugin for Minecraft servers supporting Paper, BungeeCord, Sponge, and Velocity platforms.",
+  "theme": "aspen",
+  "primaryColor": "#040404",
+  "lightColor": "#e88d53",
+  "darkColor": "#4e5344",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/overview",
+              "configuration/maintenance-messages",
+              "configuration/timers",
+              "configuration/whitelist",
+              "configuration/redis",
+              "configuration/languages"
+            ]
+          },
+          {
+            "group": "Platform Guides",
+            "pages": [
+              "platforms/paper",
+              "platforms/bungeecord",
+              "platforms/velocity",
+              "platforms/sponge"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/proxy-mode",
+              "features/custom-motd",
+              "features/server-icons",
+              "features/timers-scheduling",
+              "features/multi-proxy-sync"
+            ]
+          },
+          {
+            "group": "Commands & Permissions",
+            "pages": [
+              "commands/overview",
+              "commands/reference",
+              "permissions"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "api/introduction",
+              "api/setup"
+            ]
+          },
+          {
+            "group": "Core API",
+            "pages": [
+              "api/maintenance",
+              "api/settings",
+              "api/maintenance-provider"
+            ]
+          },
+          {
+            "group": "Proxy API",
+            "pages": [
+              "api/proxy/maintenance-proxy",
+              "api/proxy/server"
+            ]
+          },
+          {
+            "group": "Events",
+            "pages": [
+              "api/events/overview",
+              "api/events/maintenance-changed",
+              "api/events/maintenance-reloaded",
+              "api/events/server-maintenance-changed"
+            ]
+          },
+          {
+            "group": "Examples",
+            "pages": [
+              "api/examples/basic-usage",
+              "api/examples/event-listeners",
+              "api/examples/proxy-integration"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-platform support (Paper, BungeeCord, Velocity, Sponge)",
+    "Custom MOTD and server icons during maintenance",
+    "Maintenance whitelist system",
+    "Start and end timers with configurable broadcasts",
+    "Per-server maintenance mode on proxy networks",
+    "Redis synchronization for multi-proxy setups",
+    "Developer API with event system",
+    "17+ language translations via Crowdin"
+  ],
+  "publicApiSurface": [
+    "Maintenance.setMaintenance(boolean)",
+    "Maintenance.isMaintenance()",
+    "Maintenance.getSettings()",
+    "Maintenance.getEventManager()",
+    "MaintenanceProvider.get()",
+    "Settings.isWhitelisted(UUID)",
+    "Settings.addWhitelistedPlayer(UUID, String)",
+    "Settings.removeWhitelistedPlayer(UUID)",
+    "Settings.reloadConfigs()",
+    "MaintenanceProxy.setMaintenanceToServer(String, boolean)",
+    "MaintenanceProxy.isMaintenance(String)",
+    "MaintenanceProxy.getMaintenanceServers()",
+    "EventManager.registerListener(EventListener)",
+    "MaintenanceChangedEvent",
+    "MaintenanceReloadedEvent",
+    "ServerMaintenanceChangedEvent"
+  ]
+}
