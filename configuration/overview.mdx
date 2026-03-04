@@ -1,0 +1,161 @@
+---
+title: Configuration Overview
+description: Learn how to configure the Maintenance plugin
+---
+
+## Introduction
+
+The Maintenance plugin uses a YAML configuration file to control all aspects of maintenance mode, from server messages to Redis synchronization. This page provides an overview of the configuration system and how to manage your settings.
+
+## Configuration File Location
+
+The main configuration file is located at:
+
+- **Bukkit/Spigot/Paper**: `plugins/Maintenance/config.yml`
+- **BungeeCord/Velocity**: `plugins/Maintenance/config.yml`
+
+Additional configuration files:
+- `WhitelistedPlayers.yml` - Stores players allowed to join during maintenance
+- `maintenance-icon.png` - Custom server icon displayed during maintenance (optional)
+
+## Reloading Configuration
+
+To reload the configuration after making changes, use:
+
+```bash
+/maintenance reload
+```
+
+This command requires the `maintenance.reload` permission.
+
+## Configuration Sections
+
+The configuration is organized into several sections:
+
+<CardGroup cols={2}>
+  <Card title="Maintenance Messages" icon="message" href="/configuration/maintenance-messages">
+    Configure MOTD, player count, and hover messages displayed during maintenance
+  </Card>
+  
+  <Card title="Timers" icon="clock" href="/configuration/timers">
+    Set up automatic maintenance scheduling and timer broadcasts
+  </Card>
+  
+  <Card title="Whitelist" icon="users" href="/configuration/whitelist">
+    Manage players allowed to join during maintenance mode
+  </Card>
+  
+  <Card title="Redis" icon="database" href="/configuration/redis">
+    Synchronize maintenance status across multiple proxy instances
+  </Card>
+  
+  <Card title="Languages" icon="language" href="/configuration/languages">
+    Change the plugin language and contribute translations
+  </Card>
+</CardGroup>
+
+## Basic Settings
+
+<ParamField path="maintenance-enabled" type="boolean" default="false">
+  Enables or disables maintenance mode globally.
+</ParamField>
+
+<ParamField path="proxied-maintenance-servers" type="array">
+  List of specific servers to enable maintenance on when using a proxy.
+  
+  ```yaml
+  proxied-maintenance-servers:
+    - PaperServer1
+    - AnotherServer
+  ```
+</ParamField>
+
+<ParamField path="fallback" type="string | array" default="lobby">
+  Server to send players to when maintenance is enabled on a proxied server. Can be a single server or an array of fallback servers.
+  
+  ```yaml
+  fallback: lobby
+  # OR
+  fallback: [lobby1, lobby2, lobby3]
+  ```
+</ParamField>
+
+<ParamField path="waiting-server" type="string" default="">
+  A "waiting" lobby server for players to be sent to during global maintenance instead of being kicked. Leave empty to disable.
+</ParamField>
+
+<ParamField path="kick-online-players" type="boolean" default="true">
+  If set to false, players will not be kicked when maintenance is enabled (new connections will still be blocked).
+</ParamField>
+
+<ParamField path="send-join-notification" type="boolean" default="false">
+  If enabled, players with the `maintenance.joinnotification` permission will receive a message when someone tries to join during maintenance.
+</ParamField>
+
+<ParamField path="custom-maintenance-icon" type="boolean" default="false">
+  If enabled, the server icon will be changed to `maintenance-icon.png` from the plugin's folder during maintenance.
+</ParamField>
+
+<ParamField path="fallback-to-offline-uuid" type="boolean" default="false">
+  When fetched player does not exist, fallback to offline UUID. Only works on proxies like Velocity or BungeeCord.
+</ParamField>
+
+<ParamField path="update-checks" type="boolean" default="true">
+  Enables automatic update notifications. You can always check manually using `/maintenance update`.
+</ParamField>
+
+## Command Execution
+
+You can configure commands to run automatically when maintenance is enabled or disabled:
+
+<ParamField path="commands-on-maintenance-enable" type="array">
+  Commands executed when maintenance is enabled globally.
+  
+  ```yaml
+  commands-on-maintenance-enable:
+    - "say Maintenance mode enabled!"
+    - "broadcast Server going down for maintenance"
+  ```
+</ParamField>
+
+<ParamField path="commands-on-maintenance-disable" type="array">
+  Commands executed when maintenance is disabled globally.
+  
+  ```yaml
+  commands-on-maintenance-disable:
+    - "say Maintenance mode disabled!"
+    - "broadcast Server is now online!"
+  ```
+</ParamField>
+
+<ParamField path="commands-on-single-maintenance-enable" type="object">
+  Commands executed when maintenance is enabled on a specific proxied server. Use `%SERVER%` placeholder for the server name.
+  
+  ```yaml
+  commands-on-single-maintenance-enable:
+    all:
+      - "alert %SERVER% is now under maintenance"
+    PaperServer1:
+      - "say PaperServer1 maintenance started"
+  ```
+</ParamField>
+
+<ParamField path="commands-on-single-maintenance-disable" type="object">
+  Commands executed when maintenance is disabled on a specific proxied server.
+  
+  ```yaml
+  commands-on-single-maintenance-disable:
+    all:
+      - "alert %SERVER% is now online"
+  ```
+</ParamField>
+
+## Text Formatting
+
+All messages in the configuration use [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) format, NOT legacy color codes.
+
+Use the [MiniMessage Web UI](https://webui.advntr.dev/) to create and preview formatted text.
+
+<Note>
+  Some fields (like `player-count-message` and `player-list-hover-message`) do not support RGB colors due to Minecraft protocol limitations.
+</Note>

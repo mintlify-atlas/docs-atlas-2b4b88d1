@@ -1,0 +1,85 @@
+---
+title: Introduction
+description: A highly customizable free maintenance plugin for Minecraft servers running on Paper, BungeeCord, Velocity, and Sponge
+---
+
+Maintenance is the most customizable free maintenance plugin for your Minecraft server. It enables you to put your server into maintenance mode with custom messages, icons, and a powerful whitelist system.
+
+## What is Maintenance?
+
+Maintenance allows you to control access to your Minecraft server during updates, configuration changes, or scheduled downtime. When maintenance mode is enabled, only whitelisted players can join while others see a custom message explaining the server status.
+
+The plugin runs on multiple platforms including Paper (also Spigot, with limited functionality), BungeeCord, Sponge, and Velocity, making it versatile for any server setup.
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Custom server list appearance" icon="palette">
+    Set custom MOTDs and server icons that display during maintenance mode
+  </Card>
+  
+  <Card title="Maintenance whitelist" icon="user-check">
+    Grant specific players the ability to join while you work on your server
+  </Card>
+  
+  <Card title="Start and end timers" icon="clock">
+    Schedule automatic enabling and disabling of maintenance mode with countdown displays
+  </Card>
+  
+  <Card title="Multi-language support" icon="globe">
+    Fully customizable messages available in 17+ languages via Crowdin
+  </Card>
+</CardGroup>
+
+### Advanced features
+
+- **Dynamic MOTD variables**: Use `%TIMER%` to show time remaining until maintenance ends
+- **Per-server maintenance** (BungeeCord/Velocity): Enable maintenance on specific backend servers instead of the entire network
+- **Redis support**: Link multiple proxy instances to synchronize maintenance status and whitelists
+- **PlaceholderAPI integration**: Use placeholders with the [MaintenanceAddon](https://hangar.papermc.io/kennytv/MaintenanceAddon)
+- **Custom commands**: Execute commands automatically when maintenance is enabled or disabled
+- **MiniMessage formatting**: Rich text formatting support for all messages and MOTDs
+
+## Supported platforms
+
+Maintenance works on the following Minecraft server platforms:
+
+<Tabs>
+  <Tab title="Paper">
+    **Paper 1.20.1+** (also works on Spigot with limited functionality)
+    
+    Supports custom server icons, full MOTD customization, and all core features. Folia is also supported.
+  </Tab>
+  
+  <Tab title="BungeeCord">
+    **BungeeCord** (modern versions)
+    
+    Includes proxy-specific features like per-server maintenance and waiting server functionality.
+  </Tab>
+  
+  <Tab title="Velocity">
+    **Velocity** (modern versions)
+    
+    Full feature support including per-server maintenance and Redis synchronization.
+  </Tab>
+  
+  <Tab title="Sponge">
+    **Sponge** (modern versions)
+    
+    All core maintenance features are supported.
+  </Tab>
+</Tabs>
+
+## Getting started
+
+Ready to install Maintenance on your server? Head over to the [installation guide](/installation) to get started.
+
+For a quick introduction to basic commands and setup, check out the [quickstart guide](/quickstart).
+
+## Support and community
+
+- **Downloads**: [Hangar](https://hangar.papermc.io/kennytv/Maintenance)
+- **Wiki**: [GitHub Wiki](https://github.com/kennytv/Maintenance/wiki) (configuration, permissions, API usage)
+- **Discord**: [Join the community](https://discord.gg/vGCUzHq)
+- **Issue tracker**: [Report bugs](https://github.com/kennytv/Maintenance/issues)
+- **Translations**: [Crowdin project](https://crowdin.com/project/maintenance)

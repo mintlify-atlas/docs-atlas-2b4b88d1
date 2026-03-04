@@ -1,97 +1,315 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: Maintenance
+mode: custom
 ---
 
-## Setting up
+<div className="relative overflow-hidden bg-gradient-to-br from-[#040404] via-[#1a1a1a] to-[#2d2d2d] dark:from-[#040404] dark:via-[#0a0a0a] dark:to-[#1a1a1a] py-20 lg:py-24">
+  <div className="absolute inset-0 bg-[url('/api/placeholder/1920/1080')] opacity-5 bg-cover bg-center"></div>
+  <div className="relative max-w-6xl mx-auto px-6 lg:px-8">
+    <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
+      <div className="lg:col-span-7">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+          Maintenance mode for your Minecraft server
+        </h1>
+        <p className="text-lg sm:text-xl text-gray-300 dark:text-gray-400 max-w-2xl mb-8">
+          The most customizable free maintenance plugin supporting Paper, BungeeCord, Velocity, and Sponge. Control server access with custom MOTDs, timers, and whitelist management.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <a
+            href="/quickstart"
+            className="inline-flex items-center px-6 py-3 rounded-lg text-base font-semibold text-white transition-colors bg-[#e88d53] hover:bg-[#d47d43]"
+          >
+            Get Started
+          </a>
+          <a
+            href="/api/introduction"
+            className="inline-flex items-center px-6 py-3 rounded-lg text-base font-semibold text-white transition-colors border border-white/30 bg-white/10 hover:bg-white/20"
+          >
+            API Reference
+          </a>
+        </div>
+      </div>
+      <div className="hidden lg:block lg:col-span-5 mt-12 lg:mt-0">
+        <div className="relative">
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#e88d53]/20 to-[#4e5344]/20 blur-3xl"></div>
+          <div className="relative bg-[#1a1d27] dark:bg-[#0f1117] rounded-2xl border border-[#27272a] dark:border-[#1a1d27] p-6 shadow-2xl">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-3 h-3 rounded-full bg-red-500"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div className="w-3 h-3 rounded-full bg-green-500"></div>
+            </div>
+            <pre className="text-sm text-gray-300 dark:text-gray-400"><code>{`# Enable maintenance mode
+/maintenance on
 
-Get your documentation site up and running in minutes.
+# Add player to whitelist
+/maintenance add PlayerName
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+# Schedule maintenance end
+/maintenance endtimer 30m`}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-## Make it yours
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+    Quick start
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Get Maintenance running on your server in minutes
+  </p>
 
-Design a docs site that looks great and empowers your users.
+  <Steps>
+    <Step title="Download the plugin">
+      Download the latest version for your platform from [Hangar](https://hangar.papermc.io/kennytv/Maintenance).
 
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
+      <Tabs>
+        <Tab title="Paper">
+          Download `maintenance-paper-<version>.jar` for Paper 1.20.1+
+        </Tab>
+        <Tab title="BungeeCord">
+          Download `maintenance-bungee-<version>.jar` for BungeeCord
+        </Tab>
+        <Tab title="Velocity">
+          Download `maintenance-velocity-<version>.jar` for Velocity
+        </Tab>
+        <Tab title="Sponge">
+          Download `maintenance-sponge-<version>.jar` for Sponge
+        </Tab>
+      </Tabs>
+    </Step>
+
+    <Step title="Install and start your server">
+      Place the downloaded JAR file in your server's `plugins` folder and restart your server. The plugin will generate default configuration files on first startup.
+
+      ```bash
+      # Paper/Spigot
+      /plugins/Maintenance.jar
+
+      # BungeeCord
+      /plugins/Maintenance.jar
+
+      # Velocity
+      /plugins/Maintenance.jar
+      ```
+    </Step>
+
+    <Step title="Configure maintenance mode">
+      Edit the generated `config.yml` in your plugin's folder to customize messages, timers, and behavior.
+
+      ```yaml config.yml
+      # Enable maintenance mode
+      maintenance-enabled: false
+
+      # Custom maintenance message
+      ping-message:
+        enabled: true
+        messages:
+          - "<red>Currently under maintenance<br><gradient:#fbffc2:#0fffff>We will be back soon!"
+      ```
+
+      <Note>
+        Changes require a reload: `/maintenance reload`
+      </Note>
+    </Step>
+
+    <Step title="Enable maintenance mode">
+      Use the command to toggle maintenance mode on or off:
+
+      ```bash
+      /maintenance on
+      ```
+
+      Players not on the whitelist will be prevented from joining. Add players to the whitelist with:
+
+      ```bash
+      /maintenance add <player>
+      ```
+    </Step>
+  </Steps>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+    Explore by topic
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Everything you need to customize and manage maintenance mode
+  </p>
+
+  <CardGroup cols={3}>
     <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
+      title="Configuration"
+      icon="gear"
+      href="/configuration/overview"
+    >
+      Customize messages, timers, and maintenance behavior
+    </Card>
+    <Card
+      title="Commands"
+      icon="terminal"
+      href="/commands/overview"
+      cta="View all commands"
+    >
+      Complete command reference with examples
+    </Card>
+    <Card
+      title="Permissions"
+      icon="shield"
+      href="/permissions"
+    >
+      Control who can manage maintenance mode
+    </Card>
+    <Card
+      title="Platform Guides"
+      icon="server"
+      href="/platforms/paper"
+    >
+      Platform-specific setup for Paper, Bungee, Velocity, and Sponge
+    </Card>
+    <Card
+      title="API Integration"
+      icon="code"
+      href="/api/introduction"
+      cta="Explore the API"
+    >
+      Integrate Maintenance into your own plugins
+    </Card>
+    <Card
+      title="Features"
+      icon="sparkles"
+      href="/features/proxy-mode"
+    >
+      Advanced features like proxy mode and Redis sync
+    </Card>
+  </CardGroup>
+</div>
 
-## Create beautiful pages
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+    Key features
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Everything you need for professional server maintenance
+  </p>
 
-Everything you need to create world-class documentation.
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="bg-gray-50 dark:bg-[#1a1d27] rounded-2xl border border-gray-200 dark:border-[#27272a] p-6">
+      <div className="w-12 h-12 rounded-lg bg-[#e88d53]/10 dark:bg-[#e88d53]/20 flex items-center justify-center mb-4">
+        <svg className="w-6 h-6 text-[#e88d53]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+        </svg>
+      </div>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+        Custom MOTDs & Icons
+      </h3>
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        Display custom messages and server icons during maintenance. Supports MiniMessage formatting with gradients and colors.
+      </p>
+    </div>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+    <div className="bg-gray-50 dark:bg-[#1a1d27] rounded-2xl border border-gray-200 dark:border-[#27272a] p-6">
+      <div className="w-12 h-12 rounded-lg bg-[#e88d53]/10 dark:bg-[#e88d53]/20 flex items-center justify-center mb-4">
+        <svg className="w-6 h-6 text-[#e88d53]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+        Timers & Scheduling
+      </h3>
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        Schedule automatic maintenance start and end times with broadcast notifications. Timers persist across server restarts.
+      </p>
+    </div>
 
-## Need inspiration?
+    <div className="bg-gray-50 dark:bg-[#1a1d27] rounded-2xl border border-gray-200 dark:border-[#27272a] p-6">
+      <div className="w-12 h-12 rounded-lg bg-[#e88d53]/10 dark:bg-[#e88d53]/20 flex items-center justify-center mb-4">
+        <svg className="w-6 h-6 text-[#e88d53]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      </div>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+        Whitelist Management
+      </h3>
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        Grant specific players access during maintenance. Whitelist persists across servers with Redis synchronization.
+      </p>
+    </div>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+    <div className="bg-gray-50 dark:bg-[#1a1d27] rounded-2xl border border-gray-200 dark:border-[#27272a] p-6">
+      <div className="w-12 h-12 rounded-lg bg-[#e88d53]/10 dark:bg-[#e88d53]/20 flex items-center justify-center mb-4">
+        <svg className="w-6 h-6 text-[#e88d53]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+        </svg>
+      </div>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+        Proxy Networks
+      </h3>
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        Enable maintenance on individual backend servers or globally. Redis support for multi-proxy synchronization.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+    Resources
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Get help and connect with the community
+  </p>
+
+  <CardGroup cols={2}>
+    <Card
+      title="GitHub Repository"
+      icon="github"
+      href="https://github.com/kennytv/Maintenance"
+    >
+      View source code, report issues, and contribute
+    </Card>
+    <Card
+      title="Discord Community"
+      icon="discord"
+      href="https://discord.gg/vGCUzHq"
+    >
+      Get support and discuss with other users
+    </Card>
+    <Card
+      title="Hangar Downloads"
+      icon="download"
+      href="https://hangar.papermc.io/kennytv/Maintenance"
+    >
+      Download the latest releases for all platforms
+    </Card>
+    <Card
+      title="Crowdin Translations"
+      icon="language"
+      href="https://crowdin.com/project/maintenance"
+    >
+      Help translate Maintenance into your language
+    </Card>
+  </CardGroup>
+</div>
+
+<div className="mt-20 mb-16 max-w-5xl mx-auto px-6">
+  <div className="relative overflow-hidden bg-gradient-to-r from-[#040404] to-[#4e5344] dark:from-[#040404] dark:to-[#2d2d2d] rounded-2xl p-8 lg:p-12">
+    <div className="absolute inset-0 bg-gradient-to-br from-[#e88d53]/10 to-transparent"></div>
+    <div className="relative">
+      <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+        Ready to get started?
+      </h2>
+      <p className="text-base sm:text-lg text-gray-300 dark:text-gray-400 max-w-2xl mb-6">
+        Install Maintenance on your server in minutes and take full control of your server's maintenance mode.
+      </p>
+      <a
+        href="/installation"
+        className="inline-flex items-center px-6 py-3 rounded-lg text-base font-semibold text-[#040404] bg-[#e88d53] hover:bg-[#d47d43] transition-colors"
+      >
+        Install Now
+      </a>
+    </div>
+  </div>
+</div>
